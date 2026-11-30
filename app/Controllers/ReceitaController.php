@@ -149,7 +149,7 @@ class ReceitaController extends Controller
             'acao'          => url($acao),
             'receita'       => $receita,
             'erros'         => $erros,
-            'categorias'    => Categoria::todas(),
+            'categorias'    => Categoria::listar(),
             'dificuldades'  => self::DIFICULDADES,
         ]);
     }

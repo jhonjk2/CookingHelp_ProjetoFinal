@@ -26,9 +26,10 @@ CREATE TABLE receitas (
     imagem        VARCHAR(255)  NULL,
     ingredientes  TEXT          NOT NULL,
     modo_preparo  TEXT          NOT NULL,
+
     CONSTRAINT fk_receitas_categorias
-        FOREIGN KEY (id_categoria) REFERENCES
-        categoria (id_categoria)
-        on DELETE RESTRICT
+        FOREIGN KEY (id_categoria)
+        REFERENCES categorias (id_categoria)
+        ON DELETE RESTRICT
 );
 

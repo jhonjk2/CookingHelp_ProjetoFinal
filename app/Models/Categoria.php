@@ -11,7 +11,7 @@ class Categoria
     public static function todasComTotal(): array
     {
         return Database::getConnection()
-            ->query('SELECT c.id_categoria, c.nome, COUNT(r.id_receita) AS total
+            ->query('SELECT c.id_categoria, c.nome, COUNT(r.id_receita) AS total_receitas
                 FROM categorias c
                 LEFT JOIN receitas r ON r.id_categoria = c.id_categoria
                 GROUP BY c.id_categoria, c.nome
@@ -32,18 +32,19 @@ class Categoria
         return (bool) $stmt->fetch();
     }
 
-    public static function criar(array $c): int
-    {
-        $stmt = Database::getConnection()->prepare('INSERT INTO categorias (nome, descricao) VALUES (?, ?)');
-        $stmt->execute([$nome, $descricao]);
-        return (int) Database::getConnection()->lastInsertId();
-    }
-     public static function atualizar(int $id, string $nome, ?string $descricao): void
-    {
-        Database::getConnection()
-            ->prepare('UPDATE categorias SET nome = ?, descricao = ? WHERE id_categoria = ?')
-            ->execute([$nome, $descricao, $id]);
-    }
+   
+
+public static function criar(string $nome, ?string $descricao): int
+{
+    $stmt = Database::getConnection()
+        ->prepare('INSERT INTO categorias (nome, descricao) VALUES (?, ?)');
+
+    $stmt->execute([$nome, $descricao]);
+
+    return (int) Database::getConnection()->lastInsertId();
+}
+
+
 
     // Lança PDOException se a categoria tiver receitas (ON DELETE RESTRICT)
     public static function apagar(int $id): void

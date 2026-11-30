@@ -14,7 +14,7 @@ class ContaController extends Controller
     public function apagar(): void
     {
         $this->exigirLogin(); 
-        Utlizador::apagar((int) $_SESSION['id_utilizador']);
+        Utilizador::apagar((int) $_SESSION['id_utilizador']);
 
         $_SESSION = [];
         session_destroy();
